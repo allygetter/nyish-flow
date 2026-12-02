@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#c2603f"><title>Nyish Flow — Cycle Tracker</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#f4d3e4"><title>Nyish Flow — Cycle Tracker</title>
 <style>
-:root{--bg:#f7efe3;--card:#fffaf2;--ink:#3b2a22;--mute:#8a7568;--terra:#c2603f;--sage:#8fa98b;--sand:#e8d5b5;--line:#ecdcc4;--rose:#d89a86;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241a15;--card:#2f221b;--ink:#f3e6d6;--mute:#b3a090;--terra:#e0805f;--sage:#9db99a;--sand:#5a4636;--line:#443226;--rose:#e0a08c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#241a15;--card:#2f221b;--ink:#f3e6d6;--mute:#b3a090;--terra:#e0805f;--sage:#9db99a;--sand:#5a4636;--line:#443226;--rose:#e0a08c;color-scheme:dark}
+:root{--bg:#fff0f4;--card:#ffffff;--ink:#241a20;--mute:#7d6772;--terra:#e8286a;--sage:#a997e8;--sand:#ffd6e2;--line:#fadbe4;--rose:#ff9db5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#21141b;--card:#2f1e27;--ink:#fdeef3;--mute:#c4a5b2;--terra:#ff4f87;--sage:#a997e8;--sand:#5a2f41;--line:#46293a;--rose:#e9839f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#21141b;--card:#2f1e27;--ink:#fdeef3;--mute:#c4a5b2;--terra:#ff4f87;--sage:#a997e8;--sand:#5a2f41;--line:#46293a;--rose:#e9839f;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,'Iowan Old Style',serif;display:flex;justify-content:center}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:flex;justify-content:center}
 .app{width:100%;max-width:440px;min-height:100vh;padding:16px 16px 96px}
 h1,h2,h3{margin:0;font-weight:600}
 .hdr{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 14px}
@@ -72,6 +72,29 @@ nav button.on{color:var(--terra);font-weight:600}
 .hl{display:inline-block;width:0;height:0;border-top:10px solid #bb1e10;border-left:10px solid transparent;margin-right:4px}
 .lg2 i.sq{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-1px}
 pre{white-space:pre-wrap;background:var(--bg);padding:12px;border-radius:12px;font:13px system-ui,sans-serif}
+
+body{background:linear-gradient(180deg,#f1dce8 0,#ffd3dc 320px,var(--bg) 760px) no-repeat var(--bg)}
+.app{position:relative;isolation:isolate;padding-bottom:110px}
+.app::before{content:"";position:absolute;inset:0 0 auto;height:380px;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='150' fill='white'%3E%3Cpath d='M30 20l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM120 70l1.500 5 5 1.500-5 1.500-1.500 5-1.500-5-5-1.500 5-1.500z'/%3E%3Ccircle cx='85' cy='25' r='1.500'/%3E%3Ccircle cx='55' cy='105' r='2'/%3E%3Ccircle cx='145' cy='130' r='1'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+:root[data-theme="dark"] body{background:var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:var(--bg)}}
+.card{border:0;border-radius:26px;box-shadow:0 8px 24px rgba(214,60,110,.10)}
+.btn{border-radius:99px;box-shadow:0 6px 16px rgba(232,40,106,.28)}
+.hero{text-align:center;padding:8px 0 18px}
+.hero small{display:block;font-size:19px;font-weight:600}
+.hero b{display:block;font-size:40px;line-height:1.15}
+.hero .btn{width:auto;padding:14px 42px;margin-top:16px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px;text-align:center;font-size:12px}
+.week div{padding:8px 0;border-radius:99px}.week b{display:block;font-size:15px}
+.week .p{background:linear-gradient(160deg,#d92b5c,#f0608a);color:#fff}.week .t{outline:2px solid var(--terra);outline-offset:2px}
+.tiles{display:flex;gap:12px;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px 8px;scrollbar-width:none}
+.tiles .stat{flex:0 0 132px;min-height:132px;border-radius:24px;background:linear-gradient(160deg,var(--card),var(--sand));padding:14px}
+.tiles .stat:nth-child(even){background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--sage) 40%,var(--card)))}
+.tiles .stat b{font-size:20px;margin-top:8px}
+nav{background:var(--card);box-shadow:0 -4px 18px rgba(214,60,110,.10)}
+nav button.on{color:var(--ink)}nav button.on .ic{background:var(--sand);border-radius:99px;margin:0 8px}
+nav button[data-t=log] .ic{width:62px;height:62px;margin:-34px auto 2px;border-radius:50%;background:#ff5c93;color:#fff;font-size:34px;line-height:58px;box-shadow:0 6px 16px rgba(232,40,106,.4)}
+nav svg{width:22px;height:22px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -96,18 +119,20 @@ pre{white-space:pre-wrap;background:var(--bg);padding:12px;border-radius:12px;fo
   <div class="hdr"><div><div class="logo">Nyish Flow</div><div class="sub">Powered by Nyish Self-Help Group</div></div><div class="sub" id="hi">🔒 On-device only</div></div>
 
   <section class="view on" id="v-home">
-    <div class="card">
-      <div class="wheel"><svg id="wheel" viewBox="0 0 240 240" width="240" height="240"></svg>
-        <div class="mid"><div class="big" id="dayN">–</div><div class="sub">day of cycle</div><div class="pill" id="phase">–</div></div></div>
-      <div class="legend"><span><i style="background:var(--terra)"></i>Menstrual</span><span><i style="background:var(--sage)"></i>Follicular</span><span><i style="background:#e0b24f"></i>Ovulatory</span><span><i style="background:var(--rose)"></i>Luteal</span></div>
-    </div>
-    <div class="grid2">
+    <div class="week" id="week"></div>
+    <div class="hero"><small id="hk">Period</small><b id="hb">–</b><div id="hs"></div><button class="btn" id="pstart">Period starts</button></div>
+    <div class="tiles">
       <div class="stat"><span class="sub">Next period</span><b id="nextP">–</b></div>
       <div class="stat"><span class="sub">Ovulation</span><b id="ov">–</b></div>
       <div class="stat"><span class="sub">Fertile window</span><b id="fw">–</b></div>
       <div class="stat"><span class="sub">Predicted cycle</span><b id="pl">–</b></div>
     </div>
-    <div class="card" style="margin-top:14px"><label class="t">Today for you</label><p id="tip" class="sans" style="margin:8px 0 0"></p></div>
+    <div class="card">
+      <div class="wheel"><svg id="wheel" viewBox="0 0 240 240" width="240" height="240"></svg>
+        <div class="mid"><div class="big" id="dayN">–</div><div class="sub">day of cycle</div><div class="pill" id="phase">–</div></div></div>
+      <div class="legend"><span><i style="background:var(--terra)"></i>Menstrual</span><span><i style="background:var(--sage)"></i>Follicular</span><span><i style="background:#e0b24f"></i>Ovulatory</span><span><i style="background:var(--rose)"></i>Luteal</span></div>
+    </div>
+    <div class="card"><label class="t">Today for you</label><p id="tip" class="sans" style="margin:8px 0 0"></p></div>
   </section>
 
   <section class="view" id="v-cal">
@@ -220,7 +245,8 @@ $('pl').textContent=L+' days'+(irregular?' ~':'');
 $('tip').textContent=(cd>L+2?'Your period may be late. If it is much later than usual, a pregnancy test or a chat with a clinician can help. ':'')+tips[cur.n]+(irregular?' Your cycles vary a bit, so treat dates as estimates.':'');
 
 // ---------- Nav ----------
-const tabs=[['home','◔','Home'],['cal','▦','Calendar'],['log','✎','Log'],['ins','▥','Insights'],['set','⚙','Settings']];
+const ico=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const tabs=[['home',ico('<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/>'),'Today'],['cal',ico('<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>'),'Calendar'],['log','+','Log'],['ins',ico('<path d="M6 20v-8M12 20V4M18 20v-11"/>'),'Insights'],['set',ico('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>'),'Settings']];
 $('nav').innerHTML=tabs.map(t=>`<button data-t="${t[0]}"${t[0]=='home'?' class="on"':''}><span class="ic">${t[1]}</span>${t[2]}</button>`).join('');
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
@@ -328,6 +354,17 @@ $('fin').onclick=()=>{const v=$('d1').value;if(!v){$('err').textContent='Please 
  const u=[...new Set(ds)].filter(x=>new Date(x+'T00:00:00')<=today).sort().reverse();
  const p={name:gname,starts:u,plen:+(g('plc')||5),cyc:Math.min(45,Math.max(21,+$('cyc').value||28)),irr:+(g('irc')||0),ctx:[...document.querySelectorAll('#ctxc .on')].map(b=>b.dataset.v)};
  wr(p,true);location.reload()};
+
+// ---------- Today hero ----------
+{const left=Math.round((next-today)/DAY),days=n=>n+(n===1?' Day':' Days');
+ const h=cd>=1&&cd<=PL?['Period','Day '+cd]:left<0?['Period',days(-left)+' Late']:left===0?['Period','Due Today']:['Period in',days(left)];
+ $('hk').textContent=h[0];$('hb').textContent=h[1];$('hs').textContent=fmt(next)+(left<0?' - Expected':' - Next Period');
+ const mon=addD(today,-((today.getDay()+6)%7));
+ $('week').innerHTML=['Mo','Tu','We','Th','Fr','Sa','Su'].map((w,i)=>{const d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i),x=info(d);return`<div class="${x.t==='period'?'p':''}${+d===+today?' t':''}">${w}<b>${d.getDate()}</b></div>`}).join('');
+ $('pstart').onclick=()=>{if(P.demo){show(2);$('d1').value=iso(today);return}
+  if((P.starts||[]).includes(iso(today))){toast('Already logged today');return}
+  if(!confirm('Log today as the first day of your period?'))return;
+  P.starts=[iso(today),...(P.starts||[])].sort().reverse();wr(P,true);location.reload()}}
 
 // ---------- Settings ----------
 document.querySelectorAll('[data-sw]').forEach(s=>s.onclick=()=>s.classList.toggle('on'));
